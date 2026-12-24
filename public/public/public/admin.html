@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | AREWA SMART HUB</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="adminhead">
+<b>AREWA SMART HUB / ADMIN</b>
+<a href="/" style="color:white">View Site</a>
+</header>
+
+<main class="adminwrap">
+
+<div class="notice">
+Private admin area. Upload supports images, PDF and video.
+Configure Cloudinary and Render environment variables before using uploads.
+</div>
+
+<section id="login" class="login">
+<h2>Admin Login</h2>
+
+<div class="field">
+<label>Username</label>
+<input id="username">
+</div>
+
+<div class="field">
+<label>Password</label>
+<input id="password" type="password">
+</div>
+
+<button class="btn" onclick="doLogin()">Sign In</button>
+<p id="loginmsg"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="tabs">
+<button onclick="showTab('analytics',this)">Analytics</button>
+<button onclick="showTab('upload',this)">Upload</button>
+<button onclick="showTab('manage',this);items()">Manage Content</button>
+<button onclick="showTab('orders',this);orders()">Orders</button>
+<button onclick="showTab('settings',this);settings()">Settings</button>
+</div>
+
+<section id="analytics" class="panel">
+<h2>Website Analytics</h2>
+<div class="stats">
+<div class="stat"><strong id="today">-</strong>Visits Today</div>
+<div class="stat"><strong id="week">-</strong>Last 7 Days</div>
+<div class="stat"><strong id="month">-</strong>Last 30 Days</div>
+</div>
+<h3>Most Viewed Pages</h3>
+<div id="top" class="tablebox"></div>
+</section>
+
+<section id="upload" class="panel hidden">
+<h2>Publish New Content</h2>
+
+<div class="field">
+<label>Category</label>
+<select id="category">
+<option value="course">Course</option>
+<option value="ebook">E-book</option>
+<option value="book">Book Store</option>
+<option value="quiz">Quiz</option>
+<option value="article">Article</option>
+<option value="video">Video</option>
+</select>
+</div>
+
+<div class="field">
+<label>Title</label>
+<input id="title">
+</div>
+
+<div class="field">
+<label>Description</label>
+<textarea id="summary"></textarea>
+</div>
+
+<div class="field">
+<label>Lesson / Article / Quiz Text</label>
+<textarea id="body"></textarea>
+</div>
+
+<div class="field">
+<label>Price (NGN; 0 = Free)</label>
+<input id="price" type="number" value="0">
+</div>
+
+<div class="field">
+<label>Cover Image</label>
+<input id="coverfile" type="file" accept="image/*">
+</div>
+
+<div class="field">
+<label>Video, PDF or Image</label>
+<input id="mediafile" type="file" accept="video/*,application/pdf,image/*">
+</div>
+
+<div class="field">
+<label><input id="featured" type="checkbox"> Featured Item</label>
+</div>
+
+<div class="field">
+<label><input id="published" type="checkbox" checked> Publish Now</label>
+</div>
+
+<button class="btn" onclick="publish()">Upload & Publish</button>
+<p id="pubmsg"></p>
+</section>
+
+<section id="manage" class="panel hidden">
+<h2>Manage Content</h2>
+<div id="itemlist" class="tablebox"></div>
+</section>
+
+<section id="orders" class="panel hidden">
+<h2>Customer Orders</h2>
+<div id="orderlist" class="tablebox"></div>
+</section>
+
+<section id="settings" class="panel hidden">
+<h2>Website Settings</h2>
+<div class="field">
+<label>Site Announcement</label>
+<textarea id="announcement"></textarea>
+</div>
+<div class="field">
+<label>Contact Email</label>
+<input id="contact_email">
+</div>
+<button class="btn" onclick="saveSettings()">Save Settings</button>
+<p id="setmsg"></p>
+</section>
+
+</section>
+</main>
+
+<script src="/admin.js"></script>
+</body>
+</html>
